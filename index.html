@@ -74,7 +74,7 @@ $('play').onclick=()=>v.paused?v.play().catch(()=>{$('lab').textContent='Lecture
 v.onplay=v.onpause=v.onended=etat;
 // FORMULAIRE : envoi par Web3Forms, protégé par hCaptcha.
 // CLE = clé d'accès publique reçue par e-mail de web3forms.com. L'adresse de réception n'apparaît jamais ici.
-const CLE='';
+const CLE='84d5a26e-d32e-4ae9-9e31-57f876294c03';
 const CAPTCHA='50b2fe65-b00b-4b9e-ad62-3ba471098be2'; // clé hCaptcha commune fournie par Web3Forms
 const form=$('form'),dire=x=>$('etat').textContent=x;
 let defi=null;
@@ -94,7 +94,7 @@ form.onsubmit=async e=>{
   if(d.get('_gotcha'))return;
   if(!CLE)return dire('Le formulaire n’est pas encore actif. Rien n’a été envoyé.');
   if(defi===null||!hcaptcha.getResponse(defi))return dire('Cochez d’abord la case « Je suis un humain ».');
-  d.delete('_gotcha');d.set('access_key',CLE);d.set('subject','Site François Berger : '+d.get('sujet'));d.set('from_name',d.get('nom'));
+  d.delete('_gotcha');d.set('access_key',CLE);d.set('subject','Site François Berger : '+d.get('sujet'));d.set('from_name',d.get('nom'));d.set('name',d.get('nom'));d.delete('nom');
   $('envoi').disabled=true;dire('Envoi en cours…');
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:d,headers:{Accept:'application/json'}}),j=await r.json();if(!r.ok||!j.success)throw 0;form.reset();dire('Merci, votre message est envoyé.')}
   catch{dire('Le message n’est pas parti. Réessayez un peu plus tard.')}
