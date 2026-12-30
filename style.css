@@ -75,6 +75,9 @@ dialog button:hover{color:var(--j)}dialog :focus-visible{outline-color:var(--j)}
 .fleches{display:flex;gap:8px}.fleches button{width:48px;height:48px;background:var(--n);color:#fff;font-size:22px;line-height:1}.fleches button:hover{background:var(--r)}
 .fleches button:disabled{opacity:.3;cursor:default;background:var(--n)}
 .lien{display:inline-flex;align-items:center;min-height:54px;padding:10px 28px;background:var(--n);color:#fff;font-weight:600;text-decoration:none;margin-top:clamp(24px,3vw,40px)}.lien:hover{background:var(--r)}
+/* toile vendue : pastille rouge, comme en galerie */
+.vendue{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:#6b675c}.vendue::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--r)}
+.film .vendue{color:#c9c5b8}.film .vendue::before{background:#d8413b}
 /* page galerie */
 .tete{background:var(--j);padding:22px var(--g) clamp(28px,4vw,56px)}
 .tete h1{font-size:clamp(58px,9vw,140px);line-height:.8;margin:clamp(28px,5vw,72px) 0 .22em}.tete p{font-size:clamp(18px,1.6vw,23px);line-height:1.4}
